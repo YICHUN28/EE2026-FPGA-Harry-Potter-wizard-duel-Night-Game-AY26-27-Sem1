@@ -109,11 +109,12 @@ The LEDs show the unused potions and items, and the lives in Dark Arts Defence.
 
 ![Game state diagram](docs/images/game_state_diagram.png)
 
-**Results** (post-route, Vivado): 100 MHz with WNS +0.135 ns, about 13.9k LUTs, 41 BRAM tiles, 3 DSPs.
+**Results** (post-route, Vivado 2025.2): meets timing at 100 MHz (WNS +0.485 ns), 13,851 LUTs (67 %), 43 of 50 BRAM tiles, 3 DSPs.
 
 ## Repository layout
 
 ```
+bitstream/      Prebuilt bitstream for the Basys 3
 rtl/            Verilog sources (top: basys3_cnn_top.v)
 mem/            ROM contents: CNN weights, art, fonts, text ($readmemh)
 constraints/    basys3.xdc
@@ -124,7 +125,15 @@ training/       Python: CNN training, art/font/text converters, bit-exact refere
 docs/           Subsystem notes and images
 ```
 
-## Build
+## Quick start: play it
+
+A ready-made bitstream is in [`bitstream/duel_night_basys3.bit`](bitstream/duel_night_basys3.bit).
+
+1. Connect the Basys 3 by USB, plug the Pmod OLEDrgb into **JB**, a USB mouse into the USB host port and a monitor into the VGA port.
+2. In Vivado, open **Hardware Manager**, then **Open Target → Auto Connect**.
+3. Choose **Program Device** and select `bitstream/duel_night_basys3.bit`.
+
+## Build from source
 
 1. Open Vivado and run in the Tcl console:
    ```
