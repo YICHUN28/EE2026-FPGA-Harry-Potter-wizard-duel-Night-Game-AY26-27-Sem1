@@ -1,4 +1,4 @@
-# Dark Arts Defence — display subsystem specification (Member 4, Chang Yichun)
+# Dark Arts Defence — display subsystem specification
 
 Scope: VGA page, HUD, animations, graphic assets, the animation request/completion
 handshake and the display verification for the Dark Arts Defence mode. Game rules live in

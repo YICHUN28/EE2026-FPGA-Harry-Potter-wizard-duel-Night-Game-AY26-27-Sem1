@@ -1,10 +1,10 @@
 # MP and cooldown subsystem (`rtl/mp_cooldown.v`)
 
-Owner: Member 2 (Liao Yiran). Duel Night, group S2_17.
+Duel Night, group S2_17.
 
 This module is the single owner of both players' MP and of every spell's
-cooldown for both players. The game controller (Member 3) sends it events;
-the controller and the display (Member 4) read its outputs. No other module
+cooldown for both players. The game controller sends it events;
+the controller and the display read its outputs. No other module
 keeps a copy of MP or cooldowns.
 
 ## Rules implemented
@@ -97,13 +97,13 @@ How it is done: when `turn_start` arrives for player q, player q's opponent
 has just finished a turn, so each of the opponent's non-zero cooldowns goes
 down by 1, except the spell the opponent cast in that turn.
 
-## Event rules for the controller (Member 3)
+## Event rules for the controller
 
 1. New match: pulse `game_reset`; send the first `turn_start` at least one
    clock later.
 2. Turn change: update the current-player register, then pulse `turn_start`
    (the module samples `player` together with the pulse). The same pulse can
-   drive Member 1's shield expiry.
+   drive the shield expiry.
 3. Spell confirmed: pulse `cast_req` once with the locked spell, wait for
    `cast_ack`.
 4. After recognition and combat resolution: pulse `resolve` with
