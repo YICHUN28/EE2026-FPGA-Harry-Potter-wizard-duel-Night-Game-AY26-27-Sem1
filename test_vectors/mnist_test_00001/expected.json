@@ -1,0 +1,7 @@
+{
+  "name": "mnist_test_00001",
+  "source": "MNIST test",
+  "test_index": 1,
+  "label": 2,
+  "prediction": 2
+}

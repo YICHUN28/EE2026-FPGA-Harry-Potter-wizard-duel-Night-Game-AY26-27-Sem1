@@ -1,0 +1,10 @@
+run_case("normalize_00",1,1);
+run_case("normalize_01",1,0);
+run_case("normalize_02",1,0);
+run_case("normalize_03",1,0);
+run_case("normalize_04",1,0);
+run_case("normalize_05",1,0);
+run_case("normalize_06",1,0);
+run_case("normalize_07",1,0);
+run_case("normalize_08",1,0);
+run_case("normalize_03",0,0);
