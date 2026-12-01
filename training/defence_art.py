@@ -1,6 +1,6 @@
 """Sprites of the Dark Arts Defence mode -> mem/def_sprite.mem, mem/def_spritepal.mem.
 
-Monsters (troll, three-headed dog, acromantula, basilisk, dementor) come from Yichun's monster
+Monsters (troll, three-headed dog, acromantula, basilisk, dementor) come from the monster
 sheet: each one is cropped and sampled back to the sheet's native pixel size (about 12 sheet
 pixels per art pixel), so every art pixel is one ROM entry. The boss (an original hooded dark
 wizard) and his snakes are drawn here in the same style (black outline, 3-4 tone shading).

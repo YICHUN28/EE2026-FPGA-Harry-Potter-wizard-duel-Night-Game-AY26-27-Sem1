@@ -139,7 +139,7 @@ To regenerate the `.mem` files (art, fonts, text, CNN weights), see the scripts 
 
 ## Team
 
-Group S2_17: Chang Yichun, Huang Shangyi, Liao Yiran, Bi Jialin. Game design and logic were developed together as a team.
+Group S2_17: Bi Jialin, Chang Yichun, Huang Shangyi, Liao Yiran. Game design and logic were developed together as a team.
 
 ## Acknowledgements
 

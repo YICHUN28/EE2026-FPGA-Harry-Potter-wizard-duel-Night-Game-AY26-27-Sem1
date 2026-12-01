@@ -1,9 +1,8 @@
 `timescale 1ns/1ps
 // =============================================================================
-// game_ctrl - Duel Night demo game controller (replaces duel_demo.v)
+// game_ctrl - Duel Night game controller (PvP wizard duel)
 //
-// A stand-in for the real game controller (Member 3) and combat module (Member 1),
-// so the battle screen can be played on the board now. The drawn digit is the spell:
+// The drawn digit is the spell:
 //
 //   digit  spell     MP  cooldown  effect
 //     1    Spark      1     0      8 damage

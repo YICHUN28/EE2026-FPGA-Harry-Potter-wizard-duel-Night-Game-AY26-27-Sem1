@@ -36,7 +36,7 @@ module seven_segment(input wire clk,input wire rst,input wire [15:0] digits,
     end
 endmodule
 
-// Debounced button with a short and a long press (Yichun, OLED v2): short_press is a one-clock pulse
+// Debounced button with a short and a long press: short_press is a one-clock pulse
 // when the button is released before HOLD_CYCLES, long_press a one-clock pulse once it has been held
 // for HOLD_CYCLES (then the release gives no short press). btnD: short = menu step back, long = OLED sleep,
 // so stepping through the menu can no longer switch the OLED off by accident.

@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-// 96x64 RGB565 UI renderer for the OLED (Yichun: OLED layout v2). Model: training/oled_reference.py,
+// 96x64 RGB565 UI renderer for the OLED. Model: training/oled_reference.py,
 // frame-exact test: sim/tb_oled_ui.sv.
 //
 //  +--------------------------------+------------+

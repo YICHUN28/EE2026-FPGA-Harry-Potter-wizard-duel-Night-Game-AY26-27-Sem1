@@ -1,7 +1,7 @@
-"""Convert Yichun's Duel Night art (training/art_src, from EE2026_Yichun_VGA_Lite) into the ROM
+"""Convert the Duel Night art (training/art_src) into the ROM
 files used by rtl/vga_display.v and the model training/vga_reference.py.
 
-  python import_yichun_art.py --src art_src --out ../mem [--png preview]
+  python import_art.py --src art_src --out ../mem [--png preview]
 
 Backgrounds: 160x120 pixels, 16 colours per scene, stored in four parity banks so the renderer
 can read the 2x2 neighbours of every pixel at once for bilinear scaling (bank b = 2*(y&1)+(x&1),
@@ -89,7 +89,7 @@ def convert(src, out):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description="convert Yichun's art into the VGA ROM files")
+    ap = argparse.ArgumentParser(description="convert the art into the VGA ROM files")
     ap.add_argument("--src", default=os.path.join(vr.HERE, "art_src"))
     ap.add_argument("--out", required=True, help="fpga_mouse_oled/mem")
     a = ap.parse_args()

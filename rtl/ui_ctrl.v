@@ -1,6 +1,6 @@
 `timescale 1ns/1ps
 // =============================================================================
-// ui_ctrl - screens, switches, settings and the PvP drawing time limit (v12, Chang Yichun)
+// ui_ctrl - screens, switches, settings and the PvP drawing time limit
 //
 // One place for every "what does this input do on this screen" decision, so the game modules stay
 // unaware of the board's buttons and switches.

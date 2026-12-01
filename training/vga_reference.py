@@ -1,11 +1,11 @@
 """Bit-exact reference model of the Duel Night VGA screens (rtl/vga_display.v): the start menu,
 the battle and the Rune Practice (handwriting recognition) screen, and of the demo game rules
-(rtl/game_ctrl.v). Backgrounds, characters, boats and the spell effect shapes are Yichun's art
-(training/art_src, converted by import_yichun_art.py).
+(rtl/game_ctrl.v). Backgrounds, characters, boats and the spell effect shapes are the project art
+(training/art_src, converted by import_art.py).
 
 render(state) returns a (480, 640) array of 12-bit colours {R[3:0],G[3:0],B[3:0]} using exactly
 the integer arithmetic of the RTL, so simulated frames can be compared pixel for pixel.
-The art comes from the ROM files written by import_yichun_art.py (mem/game_*.mem).
+The art comes from the ROM files written by import_art.py (mem/game_*.mem).
 
   python vga_reference.py --mem ../mem --out ../test_vectors/vga [--png <folder>] [--gif <file>]
 
@@ -79,8 +79,8 @@ def scaled(a, g):
     return (a * GRADE_MUL[g]) >> 2
 
 # ---------------------------------------------------------------- layout
-# Art: backgrounds, characters and boats by Yichun (training/art_src, converted by
-# import_yichun_art.py). Every screen has a full 640x480 painted background (160x120 indexed,
+# Art: backgrounds, characters and boats (training/art_src, converted by
+# import_art.py). Every screen has a full 640x480 painted background (160x120 indexed,
 # 16 colours, bilinear x4); the duel arena (characters, shields, spell effects) is y < 320,
 # the text panels below are see-through.
 ARENA_H = 320
@@ -168,7 +168,7 @@ def read_hex(path):
 class Art:
     def __init__(self, mem_dir):
         rd = lambda name: np.array(read_hex(os.path.join(mem_dir, name)), np.int64)
-        self.bg = [rd(f"game_bg{b}.mem") for b in range(4)]       # parity banks, see import_yichun_art.py
+        self.bg = [rd(f"game_bg{b}.mem") for b in range(4)]       # parity banks, see import_art.py
         self.bgpal = rd("game_bgpal.mem")
         self.spr = rd("game_sprite.mem")
         self.cov = rd("game_sprite_cov.mem")
@@ -274,7 +274,7 @@ def derive(s, art):
     return d
 
 
-# ---------------------------------------------------------------- spell effects (Yichun's v7 shaders)
+# ---------------------------------------------------------------- spell effects (v7 shaders)
 # Each returns (hit, alpha 1..3, colour) arrays for offsets dx, dy from the effect centre;
 # ax, ay = |dx|, |dy|; t = animation time. Same order of overrides as the Verilog functions.
 ZIG = np.array([-4, -2, 0, 2, 4, 2, 0, -2])
@@ -872,7 +872,7 @@ def avg(a, b):
 
 
 def blend(back, front, alpha):
-    """Yichun's v7_blend: alpha 0 back, 1 = 1/4 front, 2 = 3/4 front, 3 front (per channel, truncating)."""
+    """v7 blend: alpha 0 back, 1 = 1/4 front, 2 = 3/4 front, 3 front (per channel, truncating)."""
     out = 0
     for sh in (8, 4, 0):
         b, f = (back >> sh) & 15, (front >> sh) & 15

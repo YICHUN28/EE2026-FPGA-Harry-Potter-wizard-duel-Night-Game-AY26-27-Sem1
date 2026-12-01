@@ -15,8 +15,8 @@
 //   monsters (two sprite layers) with rune badges and HP pips, the defender, spell bolts,
 //   Protego bubble, the dark wizard with his snake shield, curse orb, Patronum wave, damage
 //   vignette, boss HP bar, rune preview of the drawing, cutscene banners (def_anim).
-// Art (backgrounds, characters, boats, effect shapes) by Yichun, converted to ROM files by
-// training/import_yichun_art.py. Backgrounds are 160x120 with 16 colours, scaled x4 with
+// Art (backgrounds, characters, boats, effect shapes) converted to ROM files by
+// training/import_art.py. Backgrounds are 160x120 with 16 colours, scaled x4 with
 // bilinear filtering; sprites have 4 coverage (alpha) levels.
 //
 // How it works
@@ -152,7 +152,7 @@ module vga_game #(parameter MEM_DIR="")(
     input wire [3:0] prediction,
     output reg [11:0] rgb
 );
-    // ---------------- art ROMs (art by Yichun, converted by training/import_yichun_art.py) ----------------
+    // ---------------- art ROMs (converted by training/import_art.py) ----------------
     // Backgrounds: 3 scenes (0 menu, 1 duel, 2 practice) of 160x120, 4-bit colour index, in four
     // parity banks (bank = 2*(y&1)+(x&1), entry scene*4800+(y>>1)*80+(x>>1)): the 2x2 neighbours
     // of a pixel are read in one step for bilinear x4 scaling.
@@ -245,7 +245,7 @@ module vga_game #(parameter MEM_DIR="")(
             endcase
         end
     endfunction
-    function [11:0] blend;  // Yichun's v7_blend: alpha 1 = 1/4 front, 2 = 3/4 front, 3 = front
+    function [11:0] blend;  // alpha 1 = 1/4 front, 2 = 3/4 front, 3 = front
         input [11:0] back,front;input [1:0] alpha;
         blend={mix4(back[11:8],front[11:8],alpha),mix4(back[7:4],front[7:4],alpha),mix4(back[3:0],front[3:0],alpha)};
     endfunction
@@ -1690,7 +1690,7 @@ module vga_game #(parameter MEM_DIR="")(
 
 
     // =====================================================================
-    // Spell effect shapes (Yichun's v7 shaders, render() / fx_* in the model)
+    // Spell effect shapes (render() / fx_* in the model)
     // {alpha[1:0], hit, rgb[11:0]} for offsets dx,dy from the effect centre, ax,ay = |dx|,|dy|,
     // r = max + min/2. Later conditions override earlier ones, as in the original functions.
     // =====================================================================
@@ -2176,7 +2176,7 @@ module vga_game #(parameter MEM_DIR="")(
     always @(posedge clk)if(ce)begin
         q2_x<=q1_x;q2_y<=q1_y;q2_xs<=q1_xs;
         q2_lb<=lbuf[q1_la];q2_plb<=(q1_x==10'd0)?15'd0:q2_lb;q2_fy4<=q1_y[3:0];
-        // background: even/odd neighbour columns and rows, bilinear weights (Yichun's sampler)
+        // background: even/odd neighbour columns and rows, bilinear weights
         q2_xe<={1'b0,ucol[7:1]}+{6'd0,ucol[0]&&!ulast};q2_xo<={1'b0,ucol[7:1]};
         q2_fx<=ulast?3'd4:ucol[0]?3'd4-{1'b0,q1_bx[1:0]}:{1'b0,q1_bx[1:0]};q2_fy<=q1_fy;
         q2_re<=d_sbase+{2'd0,q1_ye,6'b0}+{4'd0,q1_ye,4'b0};q2_ro<=d_sbase+{2'd0,q1_yo,6'b0}+{4'd0,q1_yo,4'b0};

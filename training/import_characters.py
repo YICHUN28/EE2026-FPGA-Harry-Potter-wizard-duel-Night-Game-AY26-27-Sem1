@@ -1,7 +1,7 @@
-"""The two player characters (Yichun's art, art_src/characters/p1.png and p2.png) ->
+"""The two player characters (art, art_src/characters/p1.png and p2.png) ->
 the character part of mem/game_sprite.mem, game_sprite_cov.mem and game_spritepal.mem.
 
-Run after import_yichun_art.py (which writes the boats and the old characters):
+Run after import_art.py (which writes the boats and the old characters):
   python import_characters.py --mem ../mem
 
 Each picture is cropped to the character, fitted into the 112x176 sprite box (feet on the

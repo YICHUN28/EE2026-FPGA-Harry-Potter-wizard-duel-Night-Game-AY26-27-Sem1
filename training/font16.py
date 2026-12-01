@@ -1,4 +1,4 @@
-"""Proportional anti-aliased font for the VGA text layer (UI v3, Chang Yichun).
+"""Proportional anti-aliased font for the VGA text layer (UI v3).
 
 Crimson Pro Bold (SIL Open Font License, training/art_src/fonts) rendered into 16x16 cells,
 2-bit coverage (0 none, 1 = 1/4, 2 = 3/4, 3 full: the blend levels of vga_display), glyph

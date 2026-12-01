@@ -1,10 +1,10 @@
 `timescale 1ns/1ps
 // =============================================================================
-// mp_cooldown - MP and spell-cooldown subsystem for both players (Member 2)
+// mp_cooldown - MP and spell-cooldown subsystem for both players
 //
 // This module is the only owner of each player's MP and of the cooldown counter
-// of every spell for each player. The game controller (Member 3) sends events
-// in; the controller and the display (Member 4) read the outputs. Nobody else
+// of every spell for each player. The game controller sends events
+// in; the controller and the display read the outputs. Nobody else
 // keeps a copy of these values.
 //
 // Events are one-clock pulses. `player` is sampled on the same edge as the
